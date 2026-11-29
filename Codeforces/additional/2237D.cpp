@@ -14,8 +14,8 @@ using namespace __gnu_pbds;
 using namespace std;
 mt19937 rnd(chrono::steady_clock::now().time_since_epoch().count());
 template <typename T>
-using indexed_set =
-    tree<T, null_type, std::less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+using indexed_set = tree<T, null_type, std::less<T>, rb_tree_tag,
+                         tree_order_statistics_node_update>;
 struct custom_hash {
   static ull splitmix64(ull x) {
     // http://xorshift.di.unimi.it/splitmix64.c
@@ -33,6 +33,39 @@ struct custom_hash {
 void solve(void) {
   ll n;
   cin >> n;
+  string s;
+  cin >> s;
+  vector<ll> vec;
+  for (auto x : s) {
+    if (x == '1') {
+      vec.push_back(1);
+    } else {
+      vec.push_back(-1);
+    }
+  }
+  ll ans = 0;
+  ll tot = 0;
+  vector<ll> cnt(3, 0);
+  cnt[0] = 1;
+  ll prev = -1;
+  ll alt = 0;
+  for (ll i = 0; i < n; ++i) {
+    ll curr = vec[i];
+    tot += curr;
+    tot += 3;
+    tot %= 3;
+    ++cnt[tot];
+    ans += cnt[0] + cnt[1] + cnt[2] - cnt[tot];
+    if (curr == prev) {
+      alt = 1;
+    } else {
+      ++alt;
+    }
+    ans -= (alt - 1) / 2;
+    prev = curr;
+  }
+  cout << ans << endl;
+
   return;
 }
 
