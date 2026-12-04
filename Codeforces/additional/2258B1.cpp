@@ -50,9 +50,6 @@ void solve(void) {
       curr += mp[2 * i];
     }
     ans = max(ans, curr);
-    if (i % 2 == 0) {
-      ans = max(ans, b * 2);
-    }
   }
 
   cout << ans << endl;
