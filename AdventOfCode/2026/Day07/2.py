@@ -58,62 +58,47 @@ def main():
                 t[cc].append((cvar, int(coords[0]), int(coords[1])))
 
     xs = []
-    ys = []
     ax = []
     ay = []
     for k, coors in g.items():
         currx = []
-        curry = []
         ax.append(coors[0])
         ay.append(coors[1])
         for var in range(len(vars)):
             if var != k:
                 currx.append(0)
-                curry.append(0)
             else:
                 currx.append(1)
-                curry.append(1)
         xs.append(currx)
-        ys.append(curry)
 
     for k, val in b.items():
         for [anc1, anc2] in val:
             currx = []
-            curry = []
             ax.append(0)
             ay.append(0)
             for var in range(len(vars)):
                 if var != k and var != anc1 and var != anc2:
                     currx.append(0)
-                    curry.append(0)
                 elif var == k:
                     currx.append(2)
-                    curry.append(2)
                 else:
                     currx.append(-1)
-                    curry.append(-1)
 
             xs.append(currx)
-            ys.append(curry)
 
     for k, val in t.items():
         for [anc, x, y] in val:
             currx = []
-            curry = []
             ax.append(-x)
             ay.append(-y)
             for var in range(len(vars)):
                 if var != k and var != anc:
                     currx.append(0)
-                    curry.append(0)
                 elif var == k:
                     currx.append(-1)
-                    curry.append(-1)
                 else:
                     currx.append(1)
-                    curry.append(1)
             xs.append(currx)
-            ys.append(curry)
 
     A = np.array(xs, dtype=float)
     sx = np.linalg.lstsq(A, np.array(ax, dtype=float), rcond=None)[0]
