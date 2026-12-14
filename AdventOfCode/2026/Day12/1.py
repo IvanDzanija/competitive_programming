@@ -60,7 +60,7 @@ for name, gds in grids.items():
 
 
 MOVES = [(0, -1), (0, 1), (-1, 0), (1, 0)]
-step = 8 + 1
+steps = 8 + 1
 mid = R // 2
 ends = [(mid, 0), (mid, R - 1), (0, mid), (R - 1, mid)]
 
@@ -93,7 +93,7 @@ def lift(connections):
     return new
 
 
-for step in range(9):
+for step in range(steps):
     connections = lift(connections)
 for exit, d in connections["T"][0]:
     if exit == 1:
